@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233927-49F6-SunSignedDifferencePermanentCompositeCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer \\(n\\), define the integer matrix \\(A_n\\) and its permanent \\(a(n)\\) by\n\n\\[\nA_n=[i-j]_{1\\le i,j\\le 2n},\\qquad\na(n)=\\operatorname{per}(A_n)=\\sum_{\\sigma\\in S_{2n}}\\prod_{i=1}^{2n}\\bigl(i-\\sigma(i)\\bigr).\n\\]\n\nHere \\(S_{2n}\\) is the set of permutations of \\(\\{1,\\ldots,2n\\}\\). Show that whenever \\(2n+1\\) is composite,\n\n\\[\na(n)\\equiv 0\\pmod{2n+1}.\n\\]",
+          "title": "Sun’s composite-modulus congruence for signed-difference permanents",
+          "value": "The congruence determines the residue of the signed-difference permanent at every odd composite modulus when the matrix order is one less than the modulus."
+        },
+        "zh": {
+          "statement": "对每个正整数 \\(n\\)，定义整数矩阵 \\(A_n\\) 及其积和式 \\(a(n)\\)。\n\n\\[\nA_n=[i-j]_{1\\le i,j\\le 2n},\\qquad\na(n)=\\operatorname{per}(A_n)=\\sum_{\\sigma\\in S_{2n}}\\prod_{i=1}^{2n}\\bigl(i-\\sigma(i)\\bigr).\n\\]\n\n其中 \\(S_{2n}\\) 是集合 \\(\\{1,\\ldots,2n\\}\\) 的所有排列。证明当 \\(2n+1\\) 为合数时，\n\n\\[\na(n)\\equiv 0\\pmod{2n+1}.\n\\]",
+          "title": "孙智伟关于带符号差矩阵积和式的合数模同余猜想",
+          "value": "当矩阵阶数比模数小一时，此同余式确定了带符号差矩阵的积和式在每个奇合数模数下的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "OEIS A346934. Unpaginated. NAME and OFFSET define the sequence. COMMENTS, Conjecture 1, second sentence (beginning “Also”).",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the divisibility conjecture in OEIS A346934. The same entry reports his prime-modulus residue. The cited TrureTuring theorem proves the composite-modulus statement by grouping permutations according to the images of subsets.",
+        "revision": "5fa29c223321fc7b9e4027d7856b2f26034d2516",
+        "sha256": "5ec3c308d686712cfe21755b46e103e8effed1114e36e652c8dea114d04da4cf"
+      },
+      "state": "preparing",
+      "target_digest": "d354503cf3517322fd6ad9a15a707f5c873416a7e1136401cd63f3303d97e6e0"
+    }
+  }
 }
