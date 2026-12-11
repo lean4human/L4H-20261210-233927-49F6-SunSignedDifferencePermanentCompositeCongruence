@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index zero falls outside the sequence. Index one belongs to the sequence, and its prime modulus makes the conjecture inapplicable there.",
+      "clause": "positive_index",
+      "conclusion": "For every positive index meeting the composite condition, the goal concerns the permanent of that index and the corresponding modulus.",
+      "definitions": "The first component of the OEIS OFFSET supplies the starting index. The second component belongs to the OEIS offset convention and adds no mathematical guard.",
+      "dependencies": "The domain uses the natural number type and its usual order. No sequence lookup or finite cutoff appears in the index quantifier.",
+      "hypotheses": "Positivity is represented by the lower bound on a natural number. The independent composite condition is the following implication in the Lean statement.",
+      "nonvacuity": "The universal statement includes index four, which meets the positivity condition and gives the composite modulus nine.",
+      "quantifiers": "The phrase “for each positive integer” and the OEIS offset make the index universal from one onward, expressed as a natural binder with a lower bound of one.",
+      "scope_and_credit": "The range comes from the offset of Sun’s sequence and governs the composite-modulus sentence selected from Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries vanish. Entries below the diagonal are positive and entries above it are negative, as required by row index minus column index.",
+      "clause": "integer_permanent",
+      "conclusion": "The sum of the products of the signed differences is the exact integer whose residue Sun specifies. A permutation fixing a label contributes a zero factor.",
+      "definitions": "Adding one to each finite index produces the source labels. Both labels are cast to integers before subtraction, which preserves negative entries. Inverting the permutations identifies the two permanent conventions.",
+      "dependencies": "The expression uses Mathlib matrix permanent on finite indices with integer-valued entries. Permutation inversion identifies its summands with the displayed convention.",
+      "hypotheses": "The matrix is defined for every positive index. Compositeness restricts the congruence assertion while the entry definition applies independently.",
+      "nonvacuity": "Index four gives eight rows and eight columns. The entry in row one and column two is minus one, directly checking signed integer subtraction.",
+      "quantifiers": "At each admissible index the entries range independently over all one-based rows and columns, and the permanent sums over all permutations of that full set.",
+      "scope_and_credit": "The matrix definition is Sun’s OEIS NAME. The frozen display makes the standard permanent expansion explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one through three give prime moduli three, five and seven. Index four is the first composite case, giving nine.",
+      "clause": "composite_modulus",
+      "conclusion": "The Lean implication gives zero residue under the composite condition, matching the exact direction of the source’s conditional.",
+      "definitions": "Primality is evaluated on the natural modulus. Its cast to the integers occurs in the divisibility conclusion.",
+      "dependencies": "The hypothesis uses Mathlib natural primality and the elementary characterization of composites among integers greater than one.",
+      "hypotheses": "The index bound makes the modulus at least three. In this range it is composite exactly when it is nonprime, and it is odd by its form.",
+      "nonvacuity": "Nine is composite because it is three times three. Thus index four satisfies both hypotheses at once.",
+      "quantifiers": "The modulus is determined by each universally quantified index as twice that index plus one, so there is no separate modulus choice.",
+      "scope_and_credit": "The composite guard is explicit in Sun’s second sentence. The OEIS comment reporting residue two at odd primes concerns the disjoint prime case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admissible divisor is nine. Modulus one is excluded by positivity, and prime moduli are excluded by the second hypothesis.",
+      "clause": "zero_congruence",
+      "conclusion": "For a positive modulus, a zero residue of an integer is equivalent to that integer being a multiple of the modulus. Lean places the modulus on the divisor side.",
+      "definitions": "The quantity on the right of the divisibility relation is the integer permanent of the defined signed-difference matrix. The divisor is the integer cast of the modulus.",
+      "dependencies": "The proposition uses integer divisibility and Mathlib permanent. Unfolding the prior proof’s claim and permanent definition gives this same Lean target.",
+      "hypotheses": "The positive-index assumption makes the divisor positive, and the composite guard selects precisely the moduli in the source conjecture.",
+      "nonvacuity": "The source lists the permanent at index four as 24,446,016, which is nine times 2,716,224 and illustrates the first admissible case.",
+      "quantifiers": "The conclusion applies to every positive natural index with its associated composite modulus, with no upper bound on the index or modulus.",
+      "scope_and_credit": "Sun posed this divisibility conclusion in the OEIS entry. The cited Trureturing theorem proves the selected sentence in the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7215fe50a059d29109bfe9ac23f34037a319f1808f68d248edb2ad906ffbf65d",
+  "repository": "lean4human/L4H-20261210-233927-49F6-SunSignedDifferencePermanentCompositeCongruence",
+  "reviewer_operation": "site-review-zMfKAlDZANIm7GwaacwxuKViwgq5YqAcmJ8wEJOip8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A346934 entry supplies the matrix in NAME, the positive starting index in OFFSET, and the full conditional in the second sentence of Conjecture 1. The frozen English statement and assumptions express that full conditional and its definitions. Every mathematical component is anchored in the frozen README and the same Target.lean. The first sentence about sign and Conjecture 2 about reciprocal products are separate assertions with their own conclusions.",
+  "source_digest": "5ec3c308d686712cfe21755b46e103e8effed1114e36e652c8dea114d04da4cf",
+  "target_id": "proposition"
+}

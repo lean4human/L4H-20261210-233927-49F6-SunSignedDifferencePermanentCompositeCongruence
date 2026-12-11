@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\(n\\) is a positive integer and \\(2n+1\\) is composite. The matrix entries and permanent are taken over \\(\\mathbb Z\\).",
+      "id": "positive_index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ¬ Nat.Prime (2 * n + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer \\(n\\), define the integer matrix \\(A_n\\) and its permanent \\(a(n)\\) by\n\n\\[\nA_n=[i-j]_{1\\le i,j\\le 2n},\\qquad\na(n)=\\operatorname{per}(A_n)=\\sum_{\\sigma\\in S_{2n}}\\prod_{i=1}^{2n}\\bigl(i-\\sigma(i)\\bigr).\n\\]\n\nHere \\(S_{2n}\\) is the set of permutations of \\(\\{1,\\ldots,2n\\}\\). Show that whenever \\(2n+1\\) is composite,",
+      "id": "integer_permanent",
+      "lean_fragment": "      Matrix.permanent (fun i j : Fin (2 * n) =>\n        ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here \\(S_{2n}\\) is the set of permutations of \\(\\{1,\\ldots,2n\\}\\). Show that whenever \\(2n+1\\) is composite,",
+      "id": "composite_modulus",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → ¬ Nat.Prime (2 * n + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\na(n)\\equiv 0\\pmod{2n+1}.\n\\]",
+      "id": "zero_congruence",
+      "lean_fragment": "    ((2 * n + 1 : ℕ) : ℤ) ∣\n      Matrix.permanent (fun i j : Fin (2 * n) =>\n        ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5fa29c223321fc7b9e4027d7856b2f26034d2516",
+  "reading": {
+    "en": {
+      "contribution": "The target states that for every positive index with a composite modulus equal to twice the index plus one, this modulus divides the integer permanent of the signed-difference matrix.",
+      "credit": "Zhi-Wei Sun posed the composite-modulus question in the second sentence of Conjecture 1 in OEIS entry A346934. The cited Trureturing contributors proved that sentence in their fixed Lean declaration.",
+      "motivation": "Sun asks how the permanent of a matrix of signed differences behaves for an odd composite modulus when its order is one less than the modulus.",
+      "statement": "For each positive integer \\(n\\), define the integer matrix \\(A_n\\) and its permanent \\(a(n)\\) by\n\n\\[\nA_n=[i-j]_{1\\le i,j\\le 2n},\\qquad\na(n)=\\operatorname{per}(A_n)=\\sum_{\\sigma\\in S_{2n}}\\prod_{i=1}^{2n}\\bigl(i-\\sigma(i)\\bigr).\n\\]\n\nHere \\(S_{2n}\\) is the set of permutations of \\(\\{1,\\ldots,2n\\}\\). Show that whenever \\(2n+1\\) is composite,\n\n\\[\na(n)\\equiv 0\\pmod{2n+1}.\n\\]",
+      "title": "Sun’s composite-modulus congruence for signed-difference permanents"
+    },
+    "zh": {
+      "contribution": "目标断言，对每个正整数下标，如果其两倍加一是合数，则该合数整除相应带符号差矩阵在整数上计算的积和式。",
+      "credit": "孙智伟在 OEIS 条目 A346934 的猜想一第二句提出这一整除问题。引文所指的 Trureturing 贡献者在固定的 Lean 声明中证明了该句。",
+      "motivation": "孙智伟问的是，当模数为奇合数且矩阵阶数比模数小一时，带符号差矩阵的积和式有怎样的模性质。",
+      "statement": "对每个正整数 \\(n\\)，定义整数矩阵 \\(A_n\\) 及其积和式 \\(a(n)\\)。\n\n\\[\nA_n=[i-j]_{1\\le i,j\\le 2n},\\qquad\na(n)=\\operatorname{per}(A_n)=\\sum_{\\sigma\\in S_{2n}}\\prod_{i=1}^{2n}\\bigl(i-\\sigma(i)\\bigr).\n\\]\n\n其中 \\(S_{2n}\\) 是集合 \\(\\{1,\\ldots,2n\\}\\) 的所有排列。证明当 \\(2n+1\\) 为合数时，\n\n\\[\na(n)\\equiv 0\\pmod{2n+1}.\n\\]",
+      "title": "孙智伟关于带符号差矩阵积和式的合数模同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233927-49F6-SunSignedDifferencePermanentCompositeCongruence",
+  "review_scope": {
+    "boundary_cases": "The offset excludes zero. The moduli at indices one through three are prime, and the first admissible case is index four with modulus nine and matrix order eight.",
+    "correspondence": {
+      "conclusion": "The modulus is cast from the natural numbers to the integers and divides the integer permanent. Integer divisibility by this positive modulus is equivalent to the specified zero congruence.",
+      "correspondence": "The one-based labels identify the source matrix with the integer matrix in Lean. Taking the inverse of each permutation identifies the displayed row-first expansion with the Mathlib permanent.",
+      "definitions": "The NAME defines each term as the integer permanent of the square signed-difference matrix with one-based row and column labels from one through twice the index. Lean uses these same labels by shifting each finite index up by one.",
+      "hypotheses": "The source offset begins at one. For each such natural index the modulus is odd and at least three, making nonprimality equivalent to compositeness.",
+      "reviewer": "site-review-zMfKAlDZANIm7GwaacwxuKViwgq5YqAcmJ8wEJOip8Y",
+      "scope": "This is the self-contained second sentence of Conjecture 1. Its first sentence asks about the sign, Conjecture 2 concerns reciprocal derangement products at odd primes, and the prime residue is reported separately as a result.",
+      "source_statement": "The second sentence of Conjecture 1 in the COMMENTS of Sun’s OEIS A346934 states that the sequence term is congruent to zero modulo twice the index plus one if that modulus is composite."
+    },
+    "dependencies": "The proposition uses Mathlib natural primality and matrix permanent, together with standard finite indices and integer divisibility. The pinned Trureturing declaration is proof evidence.",
+    "domains": "The index and the primality test are over natural numbers. The matrix entries, its permanent, and the divisibility relation are over integers.",
+    "nonvacuity": "At index four the modulus is nine, which is three times three. The hypotheses therefore admit a concrete matrix of order eight.",
+    "preparer": "site-publication-5fa29c223321fc7b9e4027d7856b2f26034d2516",
+    "reviewer": "site-review-zMfKAlDZANIm7GwaacwxuKViwgq5YqAcmJ8wEJOip8Y",
+    "source_sha256": "5ec3c308d686712cfe21755b46e103e8effed1114e36e652c8dea114d04da4cf",
+    "target_digest": "d354503cf3517322fd6ad9a15a707f5c873416a7e1136401cd63f3303d97e6e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "OEIS A346934. Unpaginated. NAME and OFFSET define the sequence. COMMENTS, Conjecture 1, second sentence (beginning “Also”).",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the divisibility conjecture in OEIS A346934. The same entry reports his prime-modulus residue. The cited TrureTuring theorem proves the composite-modulus statement by grouping permutations according to the images of subsets.",
+    "revision": "5fa29c223321fc7b9e4027d7856b2f26034d2516",
+    "sha256": "5ec3c308d686712cfe21755b46e103e8effed1114e36e652c8dea114d04da4cf"
+  },
+  "source_digest": "5ec3c308d686712cfe21755b46e103e8effed1114e36e652c8dea114d04da4cf",
+  "sources": {
+    "README.md": {
+      "sha256": "5ec3c308d686712cfe21755b46e103e8effed1114e36e652c8dea114d04da4cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ¬ Nat.Prime (2 * n + 1) →\n    ((2 * n + 1 : ℕ) : ℤ) ∣\n      Matrix.permanent (fun i j : Fin (2 * n) =>\n        ((i.val : ℤ) + 1) - ((j.val : ℤ) + 1))\n",
+    "state": "preparing",
+    "target_digest": "d354503cf3517322fd6ad9a15a707f5c873416a7e1136401cd63f3303d97e6e0"
+  },
+  "target_id": "proposition"
+}
